@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+  <title>ASCEND — Level Up Your Life</title>
+  <meta name="description" content="ASCEND turns your real life into an RPG. Train, build discipline, and level up every day." />
+
+  <meta name="theme-color" content="#07070B" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ASCEND" />
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="48x48" href="./assets/icons/icon-48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./assets/icons/icon-512.png" />
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png" />
+
+  <!-- Preconnect + fonts. Cached by the service worker after first load;
+       system-font fallbacks in tokens.css keep the app fully usable offline
+       before the fonts are cached. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/base.css" />
+  <link rel="stylesheet" href="./styles/layout.css" />
+  <link rel="stylesheet" href="./styles/components.css" />
+  <link rel="stylesheet" href="./styles/animations.css" />
+  <link rel="stylesheet" href="./styles/pages/splash.css" />
+  <link rel="stylesheet" href="./styles/pages/activation.css" />
+  <link rel="stylesheet" href="./styles/pages/systemInit.css" />
+  <link rel="stylesheet" href="./styles/pages/onboarding.css" />
+  <link rel="stylesheet" href="./styles/shell.css" />
+  <link rel="stylesheet" href="./styles/pages/app.css" />
+</head>
+<body>
+  <noscript>
+    <div style="padding:2rem;font-family:sans-serif;color:#fff;background:#07070B;min-height:100vh;">
+      ASCEND requires JavaScript to run. Please enable it in your browser settings.
+    </div>
+  </noscript>
+
+  <div id="app">
+    <div id="view-root" aria-live="polite"></div>
+    <div id="nav-root"></div>
+  </div>
+
+  <script type="module" src="./scripts/app.js"></script>
+
+  <!--
+    Service worker registration lives here — a plain classic script,
+    independent of the ES module boot chain — so it is trivially
+    discoverable by PWA analysis tools (e.g. PWABuilder) and registers
+    even if the app module graph were to fail for any reason.
+  -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      var registerSW = function () {
+        navigator.serviceWorker.register('./service-worker.js', { scope: './' })
+          .catch(function (err) {
+            console.warn('[ASCEND] Service worker registration failed', err);
+          });
+      };
+      if (document.readyState === 'complete') {
+        registerSW();
+      } else {
+        window.addEventListener('load', registerSW, { once: true });
+      }
+    }
+  </script>
+</body>
+</html>
