@@ -1,0 +1,224 @@
+/*
+  ASCEND — APP SHELL
+  Persistent chrome: bottom navigation and the reusable top bar. These sit
+  outside the router's swap target so they survive page transitions.
+*/
+
+/* ================= BOTTOM NAV ================= */
+.nav-bottom {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--app-max-width);
+  height: calc(var(--nav-height) + var(--safe-bottom));
+  padding-bottom: var(--safe-bottom);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: rgba(10, 10, 15, 0.82);
+  backdrop-filter: blur(var(--blur-glass));
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  border-top: 1px solid var(--color-border-glass);
+  z-index: var(--z-nav);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.nav-bottom--hidden {
+  transform: translateX(-50%) translateY(110%);
+  pointer-events: none;
+}
+
+.nav-bottom__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  color: var(--color-text-tertiary);
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--radius-m);
+  transition: color var(--duration-fast);
+}
+
+.nav-bottom__icon {
+  display: grid;
+  place-items: center;
+  width: 22px; height: 22px;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.nav-bottom__icon svg { width: 22px; height: 22px; }
+
+.nav-bottom__label {
+  font-size: 10px;
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.02em;
+}
+
+.nav-bottom__item.is-active {
+  color: var(--color-accent);
+}
+
+.nav-bottom__item.is-active .nav-bottom__icon {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 0 8px rgba(62,123,250,0.6));
+}
+
+.nav-bottom__item.is-active::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  width: 22px;
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--gradient-accent);
+}
+
+/* ================= TOP BAR ================= */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  height: var(--topbar-height);
+}
+
+.topbar__avatar {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--gradient-accent);
+  color: #05060A;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: 1.05rem;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--glow-accent);
+}
+
+.topbar__mid {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar__level {
+  font-family: var(--font-display);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-label);
+  color: var(--color-text-secondary);
+  margin-bottom: 4px;
+}
+
+.topbar__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-title);
+  font-weight: var(--fw-semibold);
+}
+
+.topbar__icon-btn {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--color-surface-glass);
+  border: 1px solid var(--color-border-glass);
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--color-text-secondary);
+}
+
+/* ================= MISSION CARD ================= */
+.mission-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  text-align: left;
+}
+
+.mission-card__icon {
+  width: 46px; height: 46px;
+  border-radius: var(--radius-m);
+  background: var(--color-accent-dim);
+  color: var(--color-accent);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.mission-card__body { flex: 1; min-width: 0; }
+
+.mission-card__title {
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-body-l);
+}
+
+.mission-card__desc {
+  font-size: var(--fs-body-s);
+  color: var(--color-text-tertiary);
+  margin-top: 2px;
+}
+
+.mission-card__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: 6px;
+}
+
+.mission-card__action {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  flex: none;
+  border: 1.5px solid var(--color-border-glass-strong);
+  color: var(--color-text-secondary);
+  display: grid;
+  place-items: center;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.mission-card__action:active { transform: scale(0.9); }
+
+.mission-card__action.is-done {
+  background: var(--color-success);
+  border-color: var(--color-success);
+  color: #05130B;
+}
+
+.mission-card--done { opacity: 0.72; }
+.mission-card--skipped { opacity: 0.5; }
+
+/* ================= WORKOUT CARD ================= */
+.workout-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+
+.workout-card__title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: var(--fw-bold);
+  margin-top: 4px;
+}
+
+/* ================= PROGRESS RING ================= */
+.progress-ring-wrap {
+  position: relative;
+  width: 64px; height: 64px;
+  flex: none;
+}
+
+.progress-ring-wrap svg { transform: rotate(-90deg); }
+
+.progress-ring-wrap__label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: var(--fs-body-s);
+  font-weight: var(--fw-semibold);
+}

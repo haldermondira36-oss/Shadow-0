@@ -1,0 +1,60 @@
+/*
+  ASCEND — ANIMATION LIBRARY
+  Reusable keyframes. Apply meaningfully — never decorate for its own sake.
+*/
+
+@keyframes fade {
+  from { opacity: 0; } to { opacity: 1; }
+}
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(62,123,250,0.3), 0 0 18px rgba(62,123,250,0.22); }
+  50% { box-shadow: 0 0 0 1px rgba(62,123,250,0.5), 0 0 34px rgba(62,123,250,0.4); }
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes ringSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes particleBurst {
+  0% { transform: translate(0,0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--px, 40px), var(--py, -40px)) scale(0); opacity: 0; }
+}
+
+@keyframes countPulse {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+@keyframes hologramScan {
+  0% { background-position: 0 -100%; }
+  100% { background-position: 0 200%; }
+}
+
+.anim-rise { animation: riseIn var(--duration-slow) var(--ease-out) both; }
+.anim-scale { animation: scaleIn var(--duration-base) var(--ease-out) both; }
+.anim-float { animation: floatY 4.5s ease-in-out infinite; }
+.anim-glow { animation: glowPulse 2.6s ease-in-out infinite; }
+.anim-pulse-once { animation: countPulse 420ms var(--ease-out) both; }
+
+/* Stagger helper: add [data-stagger] with an index to children */
+[data-stagger] {
+  animation: riseIn var(--duration-slow) var(--ease-out) both;
+  animation-delay: calc(var(--stagger-index, 0) * 70ms);
+}

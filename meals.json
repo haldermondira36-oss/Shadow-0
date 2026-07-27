@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "meals": [
+    { "id": "meal_oats_berries", "name": "Oats with Berries & Greek Yogurt", "mealType": "breakfast", "calories": 380, "protein": 22, "tags": ["vegetarian", "high-protein"], "prepMinutes": 8, "description": "Rolled oats topped with mixed berries and a scoop of Greek yogurt for slow-release energy and protein." },
+    { "id": "meal_egg_avocado_toast", "name": "Egg & Avocado Toast", "mealType": "breakfast", "calories": 420, "protein": 20, "tags": ["vegetarian"], "prepMinutes": 10, "description": "Two eggs and mashed avocado on wholegrain toast — a balanced start with healthy fats." },
+    { "id": "meal_protein_smoothie", "name": "Protein Smoothie", "mealType": "breakfast", "calories": 320, "protein": 30, "tags": ["quick", "high-protein"], "prepMinutes": 5, "description": "Blended protein powder, banana, spinach and almond milk — fast fuel before a morning workout." },
+    { "id": "meal_chicken_rice_bowl", "name": "Grilled Chicken & Rice Bowl", "mealType": "lunch", "calories": 560, "protein": 45, "tags": ["high-protein"], "prepMinutes": 20, "description": "Grilled chicken breast, steamed rice and mixed vegetables — a reliable post-workout meal." },
+    { "id": "meal_lentil_salad", "name": "Lentil & Vegetable Salad", "mealType": "lunch", "calories": 410, "protein": 22, "tags": ["vegetarian", "vegan"], "prepMinutes": 15, "description": "Lentils, cucumber, tomato and olive oil dressing over leafy greens." },
+    { "id": "meal_tuna_wrap", "name": "Tuna & Vegetable Wrap", "mealType": "lunch", "calories": 450, "protein": 34, "tags": ["high-protein"], "prepMinutes": 10, "description": "Tuna, mixed greens and light mayo in a wholewheat wrap." },
+    { "id": "meal_salmon_veg", "name": "Baked Salmon & Roasted Vegetables", "mealType": "dinner", "calories": 520, "protein": 40, "tags": ["high-protein"], "prepMinutes": 30, "description": "Oven-baked salmon fillet with roasted seasonal vegetables and olive oil." },
+    { "id": "meal_stirfry_tofu", "name": "Tofu Vegetable Stir-Fry", "mealType": "dinner", "calories": 430, "protein": 24, "tags": ["vegetarian", "vegan"], "prepMinutes": 20, "description": "Tofu and mixed vegetables stir-fried with garlic, ginger and light soy sauce." },
+    { "id": "meal_beef_sweetpotato", "name": "Lean Beef & Sweet Potato", "mealType": "dinner", "calories": 580, "protein": 42, "tags": ["high-protein"], "prepMinutes": 25, "description": "Lean ground beef with roasted sweet potato and steamed greens." },
+    { "id": "meal_greek_yogurt_snack", "name": "Greek Yogurt with Honey", "mealType": "snack", "calories": 180, "protein": 15, "tags": ["vegetarian", "quick"], "prepMinutes": 2, "description": "Plain Greek yogurt with a drizzle of honey — a fast, high-protein snack." },
+    { "id": "meal_almonds_fruit", "name": "Almonds & Apple", "mealType": "snack", "calories": 220, "protein": 6, "tags": ["vegan", "quick"], "prepMinutes": 1, "description": "A handful of almonds with a piece of fruit for balanced energy between meals." },
+    { "id": "meal_protein_bar", "name": "Protein Bar", "mealType": "snack", "calories": 200, "protein": 18, "tags": ["quick", "high-protein"], "prepMinutes": 0, "description": "A convenient high-protein bar for on-the-go fueling." },
+    { "id": "meal_cottage_cheese", "name": "Cottage Cheese & Pineapple", "mealType": "snack", "calories": 190, "protein": 20, "tags": ["vegetarian", "high-protein"], "prepMinutes": 2, "description": "Cottage cheese with fresh pineapple chunks — high protein, low effort." },
+    { "id": "meal_veggie_omelette", "name": "Vegetable Omelette", "mealType": "breakfast", "calories": 340, "protein": 24, "tags": ["vegetarian", "high-protein"], "prepMinutes": 12, "description": "Three-egg omelette with peppers, onion and spinach." },
+    { "id": "meal_quinoa_bowl", "name": "Quinoa & Chickpea Bowl", "mealType": "lunch", "calories": 480, "protein": 20, "tags": ["vegan", "vegetarian"], "prepMinutes": 20, "description": "Quinoa, roasted chickpeas, cucumber and tahini dressing." },
+    { "id": "meal_shrimp_noodles", "name": "Shrimp & Rice Noodles", "mealType": "dinner", "calories": 490, "protein": 32, "tags": ["high-protein"], "prepMinutes": 22, "description": "Stir-fried shrimp with rice noodles and vegetables in a light garlic sauce." }
+  ]
+}

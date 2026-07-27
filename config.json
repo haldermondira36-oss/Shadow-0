@@ -1,0 +1,4 @@
+{
+  "note": "Runtime game-balance values live in scripts/utils/config.js as the single source of truth. This file is reserved for future large data sets (exercise library, quest templates) once the Workout Engine (Phase 2) ships.",
+  "schemaVersion": 1
+}

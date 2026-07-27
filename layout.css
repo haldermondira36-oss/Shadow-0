@@ -1,0 +1,137 @@
+/*
+  ASCEND — LAYOUT SYSTEM
+  Structural rules shared by every screen: page container, safe-area handling,
+  responsive breakpoints, and the page-transition stage.
+*/
+
+.page {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  padding-top: calc(var(--safe-top) + var(--space-m));
+  padding-bottom: calc(var(--safe-bottom) + var(--space-l));
+  padding-inline: var(--space-m);
+  display: flex;
+  flex-direction: column;
+}
+
+.page--centered {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.page--no-pad {
+  padding-inline: 0;
+}
+
+/* Pages with bottom navigation reserve space so content is never hidden */
+.page--with-nav {
+  padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + var(--space-m));
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  width: 100%;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.stack > * + * { margin-top: var(--space-s); }
+.stack--tight > * + * { margin-top: var(--space-xs); }
+.stack--loose > * + * { margin-top: var(--space-l); }
+
+.row {
+  display: flex;
+  align-items: center;
+}
+
+.row--between { justify-content: space-between; }
+.row--center { justify-content: center; }
+.row--gap-xs { gap: var(--space-xs); }
+.row--gap-s { gap: var(--space-s); }
+.row--gap-m { gap: var(--space-m); }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-s);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xs);
+}
+
+.spacer { flex: 1; }
+
+/* Page transition stage — router swaps .page elements inside #view-root */
+#view-root {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-enter {
+  animation: pageEnter var(--duration-page) var(--ease-out) both;
+}
+
+.page-exit {
+  animation: pageExit var(--duration-page) var(--ease-in-out) both;
+}
+
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(14px) scale(0.99); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes pageExit {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to   { opacity: 0; transform: translateY(-10px) scale(0.99); }
+}
+
+/* ---------- RESPONSIVE BREAKPOINTS ---------- */
+
+/* Small Android phones */
+@media (max-width: 359px) {
+  :root { --space-m: 1.125rem; }
+  .page { padding-inline: var(--space-s); }
+}
+
+/* Medium / Large phones -> default */
+
+/* Tablets */
+@media (min-width: 700px) {
+  :root { --app-max-width: 640px; }
+  #app {
+    border-inline: 1px solid var(--color-border-glass);
+    min-height: 100dvh;
+  }
+}
+
+/* Landscape phones */
+@media (orientation: landscape) and (max-height: 480px) {
+  .page { padding-top: var(--space-s); padding-bottom: var(--space-s); }
+  .nav-bottom { height: 56px; }
+}
+
+/* Large tablets / desktops previewing the PWA */
+@media (min-width: 1024px) {
+  body {
+    background:
+      var(--gradient-radial-glow),
+      var(--color-bg-primary);
+  }
+  #app {
+    box-shadow: var(--shadow-l);
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    margin-block: var(--space-l);
+  }
+}

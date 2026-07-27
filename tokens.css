@@ -1,0 +1,167 @@
+/*
+  ASCEND — DESIGN TOKENS
+  Single source of truth for the visual language of the application.
+  Every page, component and popup must consume these variables only.
+  Never hardcode a color, spacing value, radius or shadow outside this file.
+*/
+
+:root {
+  /* ---------- COLOR / SURFACE ---------- */
+  --color-bg-primary: #07070B;          /* Deep Black */
+  --color-bg-secondary: #121218;        /* Dark Graphite */
+  --color-bg-elevated: #191921;
+  --color-surface-glass: rgba(255, 255, 255, 0.045);
+  --color-surface-glass-strong: rgba(255, 255, 255, 0.08);
+  --color-border-glass: rgba(255, 255, 255, 0.09);
+  --color-border-glass-strong: rgba(255, 255, 255, 0.16);
+
+  /* ---------- COLOR / ACCENT ---------- */
+  --color-accent: #3E7BFA;              /* Electric Blue */
+  --color-accent-strong: #5B8FFF;
+  --color-accent-dim: rgba(62, 123, 250, 0.16);
+  --color-accent-2: #8A4FFF;            /* Royal Purple */
+  --color-accent-2-dim: rgba(138, 79, 255, 0.16);
+  --color-xp: #F5B72F;                  /* Golden XP */
+  --color-xp-dim: rgba(245, 183, 47, 0.16);
+
+  /* ---------- COLOR / SEMANTIC ---------- */
+  --color-success: #2FD180;
+  --color-success-dim: rgba(47, 209, 128, 0.14);
+  --color-warning: #FF9D3F;
+  --color-warning-dim: rgba(255, 157, 63, 0.14);
+  --color-danger: #FF4D5E;
+  --color-danger-dim: rgba(255, 77, 94, 0.14);
+  --color-info: #2FE0E8;
+  --color-info-dim: rgba(47, 224, 232, 0.14);
+
+  /* ---------- COLOR / TEXT ---------- */
+  --color-text-primary: #F4F5F8;
+  --color-text-secondary: #A6A9B8;
+  --color-text-tertiary: #6C6F80;
+  --color-text-on-accent: #05060A;
+  --color-text-disabled: #43465400;
+
+  /* ---------- GRADIENTS ---------- */
+  --gradient-accent: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-2) 100%);
+  --gradient-xp: linear-gradient(90deg, #E8981F 0%, var(--color-xp) 55%, #FFE49A 100%);
+  --gradient-glass: linear-gradient(160deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.015) 100%);
+  --gradient-radial-glow: radial-gradient(circle at 50% 35%, rgba(62,123,250,0.20) 0%, rgba(7,7,11,0) 68%);
+
+  /* ---------- TYPOGRAPHY ---------- */
+  --font-display: 'Rajdhani', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+
+  --fs-display-xl: clamp(2.6rem, 9vw, 3.4rem);
+  --fs-display-l: clamp(2rem, 7vw, 2.5rem);
+  --fs-display-m: 1.5rem;
+  --fs-title: 1.125rem;
+  --fs-body-l: 1rem;
+  --fs-body: 0.9375rem;
+  --fs-body-s: 0.8125rem;
+  --fs-caption: 0.6875rem;
+
+  --lh-tight: 1.1;
+  --lh-normal: 1.45;
+  --lh-relaxed: 1.7;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --ls-display: 0.01em;
+  --ls-label: 0.14em;
+
+  /* ---------- SPACING SCALE ---------- */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* ---------- RADIUS ---------- */
+  --radius-s: 10px;
+  --radius-m: 16px;
+  --radius-l: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  /* ---------- SHADOW / ELEVATION ---------- */
+  --shadow-s: 0 2px 10px rgba(0,0,0,0.35);
+  --shadow-m: 0 8px 28px rgba(0,0,0,0.45);
+  --shadow-l: 0 18px 50px rgba(0,0,0,0.55);
+  --glow-accent: 0 0 0 1px rgba(62,123,250,0.35), 0 0 24px rgba(62,123,250,0.28);
+  --glow-xp: 0 0 0 1px rgba(245,183,47,0.35), 0 0 22px rgba(245,183,47,0.30);
+  --glow-danger: 0 0 0 1px rgba(255,77,94,0.35), 0 0 22px rgba(255,77,94,0.28);
+
+  /* ---------- BLUR ---------- */
+  --blur-glass: 18px;
+
+  /* ---------- MOTION ---------- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 160ms;
+  --duration-base: 280ms;
+  --duration-slow: 460ms;
+  --duration-page: 420ms;
+
+  /* ---------- Z-INDEX ---------- */
+  --z-base: 1;
+  --z-nav: 100;
+  --z-overlay: 500;
+  --z-modal: 800;
+  --z-toast: 900;
+  --z-splash: 1000;
+
+  /* ---------- LAYOUT ---------- */
+  --app-max-width: 560px;
+  --nav-height: 68px;
+  --topbar-height: 60px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+    --duration-page: 0ms;
+  }
+}
+
+/* Theme variants — swapped by data-theme attribute on <html> via ThemeService */
+[data-theme="midnight"] {
+  --color-accent: #5C8DFF;
+  --color-accent-2: #7C5CFF;
+  --color-bg-primary: #05050A;
+}
+
+[data-theme="emerald"] {
+  --color-accent: #2FD180;
+  --color-accent-2: #2FE0E8;
+  --gradient-accent: linear-gradient(135deg, #2FD180 0%, #2FE0E8 100%);
+}
+
+[data-theme="gold"] {
+  --color-accent: #F5B72F;
+  --color-accent-2: #FF8A3F;
+  --gradient-accent: linear-gradient(135deg, #F5B72F 0%, #FF8A3F 100%);
+}
+
+[data-density="comfortable"] {
+  --fs-body: 1rem;
+  --fs-body-s: 0.875rem;
+}
+
+[data-contrast="high"] {
+  --color-text-secondary: #D2D4DD;
+  --color-border-glass: rgba(255,255,255,0.22);
+  --color-bg-primary: #000000;
+}
